@@ -26,39 +26,27 @@
 \makeatletter
 \def\ps@plain{
   \def\@oddhead{
+    \setlength{\fboxsep}{0pt}
     \ifnum\value{page}=1
-    \setlength{\fboxsep}{12pt}
-    \hspace*{-2mm}%
-    \fcolorbox{tintColor}{tintColor!10}{%
-    \parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
-            \centering
-            \vspace*{8pt}
-            
-            \begin{tabularx}{\textwidth} { 
-                @{}
-                >{\raggedright\arraybackslash}X
-                @{\hspace{-3mm}}
-                @{\extracolsep{\fill}}
-                >{\raggedright\arraybackslash}X
-                @{\hspace{3mm}}
-                @{\extracolsep{\fill}}
-                >{\raggedright\arraybackslash}X
-                @{}
-                }
-            \textbf{\huge \smash{\name}} & Email: \href{mailto:\email}{{ }\email{ }} & Phone: \href{tel:\phone}{{ }\phone{ }} \\[4pt]
-            Location: Shiraz, Persia & GitHub: \href{https://github.com/karami-mehdi}{{ }github.com/karami-mehdi }\hspace{5.2mm} & LinkedIn: \href{https://www.linkedin.com/in/karami-mehdi}{{ }linkedin.com/karami-mehdi }
-            \end{tabularx}
-        }%
-    }%
+    \raisebox{-6mm}{%
+    \hspace*{-1mm}%
+    \begin{tabularx}{\dimexpr\linewidth+15pt\relax} {
+        @{}
+        >{\arraybackslash}X
+        @{\extracolsep{\fill}}
+        >{\arraybackslash}X
+        @{\hspace{6mm}}
+        @{\extracolsep{\fill}}
+        >{\arraybackslash}X
+        @{}
+        }
+    \textbf{\huge \smash{\name}} & Email: \href{mailto:\email}{{ }\email{ }} & Phone: \href{tel:\phone}{{ }\phone{ }} \\[6pt]
+    Location: Shiraz, Persia & GitHub: \href{https://github.com/karami-mehdi}{{ }github.com/karami-mehdi }\hspace{5.2mm} & LinkedIn: \href{https://www.linkedin.com/in/karami-mehdi}{{ }linkedin.com/karami-mehdi }
+    \end{tabularx}
+    }
     \else
-    \setlength{\fboxsep}{8pt}
-    \hspace*{-2mm}%
-      \fcolorbox{tintColor}{tintColor!10}{%
-        \parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
-          \centering
-          \textbf{Mehdi Karami}\hfill\thepage%
-        }%
-    }%
+    \hspace*{-1.8mm}%
+    \textbf{Mehdi Karami}\hfill
     \fi
   }
   \let\@evenhead\@oddhead
@@ -66,7 +54,11 @@
     \ifnum\value{page}=1
       \raisebox{4mm}{%
         \hbox to\textwidth{\hfill\thepage\hfill}%
-        \hbox to 0pt{\hss\small \textbf{November 2026}}%
+        \hbox to 0pt{\hss\small \textbf{December 2026}}%
+      }%
+    \else
+        \raisebox{4mm}{%
+        \hbox to\textwidth{\hfill\thepage\hfill}%
       }%
     \fi
   }
@@ -116,7 +108,7 @@
 %%%%%%%%%%%%  CV STARTS HERE  %%%%%%%%%%%%%%
 \begin{document}
 
-\vspace*{16pt}
+\vspace*{-4pt}
 
 %-----------------SUMMARY-------------------
 \section*{Summary}
